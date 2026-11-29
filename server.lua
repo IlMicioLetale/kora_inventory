@@ -5091,10 +5091,10 @@ exports('deleteLegacyPoliceTrash', deleteLegacyPoliceTrash)
 inventory.api = api
 
 -- One bucket per player for every request channel below; the raw events skip kora_lib's gateway,
--- so they are limited here. Config.kora_inventory.requestRateLimit.max = 0 turns it off.
+-- so they are limited here (needs kora_lib with Kora.guard). Config.kora_inventory.requestRateLimit.max = 0 turns it off.
 local function withinRequestRate(src)
     local limit = config.requestRateLimit
-    if type(limit) ~= 'table' or (tonumber(limit.max) or 0) < 1 or not Kora.guard then return true end
+    if type(limit) ~= 'table' or (tonumber(limit.max) or 0) < 1 then return true end
     local allowed = Kora.guard.rate(src, 'inventory:request', math.floor(limit.max), math.floor(tonumber(limit.window) or 10000))
     if not allowed then Kora.guard.violation(src, 'inventory.rate') end
     return allowed
