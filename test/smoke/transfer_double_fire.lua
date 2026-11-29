@@ -1,4 +1,4 @@
--- Two requests carrying the same inventory revision (a double-fired drag) must not move an item twice.
+-- A repeated request that carries an out-of-date inventory revision is refused.
 local H = dofile('test/harness.lua')
 
 Config = { kora_inventory = {} }
