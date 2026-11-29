@@ -26,3 +26,4 @@ jobs:
           kora_inventory/images
           kora_core/shared/items.lua
           kora_core/shared/upstream/items.lua
+          kora_core/shared/weapons.lua

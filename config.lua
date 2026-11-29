@@ -519,9 +519,10 @@ Config.kora_inventory = {
         -- filenames are tried under each source, in order, until one loads.
         -- A full https:// or nui:// value in info.image is used directly.
         images = {
-            -- Ordered nui:// bases. kora_inventory's own art is always present
-            -- (added first if you remove it). To reuse another inventory's art
-            -- that you already run, append its base, e.g.
+            -- Ordered nui:// bases. If this list is empty or has no valid entry,
+            -- kora_inventory's own art is used. Listing only another inventory's
+            -- base replaces kora art entirely, so keep the first entry below
+            -- and append other bases after it, e.g.
             --   'nui://ox_inventory/web/images'
             --   'nui://qb-inventory/html/images'
             --   'nui://qs-inventory/html/images'

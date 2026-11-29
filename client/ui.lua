@@ -220,22 +220,13 @@ local function decayPresentation()
     }
 end
 
--- The presentation half of Config.kora_inventory, and the ONLY config that crosses
--- into the browser. Sent as a whole table rather than folded into the theme
--- tokens (which are CSS custom properties, not structured data), and re-sent on
--- every session open so a UI that reloaded mid-session is never left rendering
--- defaults.
---
--- hotbarSlots is included because the NUI draws the hotbar boundary and cannot
--- know where it is otherwise; it stays a read of the same single source
--- client/hotbar.lua binds its keys from, so the outline and the keys cannot
--- disagree.
 local OWN_IMAGE_SOURCE = 'nui://kora_inventory/images'
 local MAX_IMAGE_SOURCES = 3
 
 -- Ordered artwork bases for the NUI. Only `nui://<resource>/<path>` is accepted
 -- (https:// only with allowRemote); the deprecated `localPath` is kept one
--- release as the first source. kora_inventory's own art is never left out.
+-- release as the first source. kora_inventory's own art is used only when no
+-- valid source remains.
 local function imageConfig(ui)
     local images = ui.images or {}
     local allowRemote = images.allowRemote == true
@@ -264,13 +255,23 @@ local function imageConfig(ui)
 end
 
 -- First configured artwork URL for an item name, for other resources' NUIs
--- (consumed through Kora.inventory.imageUrl in kora_lib).
+-- (consumed through Kora.bridge.imageUrl in kora_lib).
 exports('imageUrl', function(name)
     if type(name) ~= 'string' or not name:match('^[%w_%-]+$') then return nil end
     local images = imageConfig(Config.kora_inventory.ui or {})
     return ('%s/%s.%s'):format(images.sources[1], name, (images.extensions or {})[1] or 'webp')
 end)
 
+-- The presentation half of Config.kora_inventory, and the ONLY config that crosses
+-- into the browser. Sent as a whole table rather than folded into the theme
+-- tokens (which are CSS custom properties, not structured data), and re-sent on
+-- every session open so a UI that reloaded mid-session is never left rendering
+-- defaults.
+--
+-- hotbarSlots is included because the NUI draws the hotbar boundary and cannot
+-- know where it is otherwise; it stays a read of the same single source
+-- client/hotbar.lua binds its keys from, so the outline and the keys cannot
+-- disagree.
 local function pushConfig()
     local ui = Config.kora_inventory.ui or {}
     local ammoInfo = (Config.kora_inventory.weapons or {}).ammoInfo or {}

@@ -190,7 +190,20 @@ H.equal(stashRow.inventory, 'stash:audit_stash', 'a stash add names the stash')
 H.equal(stashRow.citizenid, nil, 'a script filling a stash has no player')
 H.equal(stashRow.reason, 'fill', 'the reason is kept')
 local providers = assert(io.open('server/compat/providers.lua', 'r')):read('*a')
-H.ok(providers:find('auditLog.wrapExport(fn)', 1, true), 'providers.lua wraps the provider exports')
+H.ok(providers:find('auditLog.wrapExport(fn', 1, true), 'providers.lua wraps the provider exports')
+
+-- kora_lib's bridge appends the real caller; only kora_lib is believed.
+reset()
+local bridged = audit.wrapExport(qb.AddItem, 8)
+invokingResource = 'kora_lib'
+H.ok(bridged(7, 'bread', 3, nil, nil, 'why', nil, 'real_script'), 'a bridged add works')
+invokingResource = 'sneaky'
+H.ok(bridged(7, 'bread', 1, nil, nil, 'why', nil, 'kora_inventory'), 'a spoof attempt still adds')
+invokingResource = nil
+H.equal(#audit.query({ resource = 'real_script' }).rows, 1, 'a call from kora_lib is filed under the real caller')
+H.equal(#audit.query({ resource = 'kora_lib' }).rows, 0, 'nothing is filed under kora_lib')
+H.equal(#audit.query({ resource = 'sneaky' }).rows, 1, 'another resource cannot choose its own audit name')
+H.equal(audit.captured(), nil, 'no caller is captured outside an export')
 
 -- ---------------------------------------------------------------------------
 -- Disabled config records nothing and never errors.
