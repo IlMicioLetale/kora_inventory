@@ -515,12 +515,21 @@ Config.kora_inventory = {
         -- Applied the next time the inventory opens.
         controls = { button = true, defaultVisible = false },
 
-        -- Local item artwork. Definition image filenames and per-item
-        -- `info.image` filenames resolve under localPath. A full https:// or
-        -- nui:// value in info.image is used directly.
+        -- Item artwork. Definition image filenames and per-item `info.image`
+        -- filenames are tried under each source, in order, until one loads.
+        -- A full https:// or nui:// value in info.image is used directly.
         images = {
-            localPath = 'nui://kora_inventory/images',
+            -- Ordered nui:// bases. kora_inventory's own art is always present
+            -- (added first if you remove it). To reuse another inventory's art
+            -- that you already run, append its base, e.g.
+            --   'nui://ox_inventory/web/images'
+            --   'nui://qb-inventory/html/images'
+            --   'nui://qs-inventory/html/images'
+            -- Other inventories are never shipped with Kora. At most 3 sources are used.
+            sources = { 'nui://kora_inventory/images' },
             extensions = { 'webp', 'png', 'gif', 'jpg' },
+            -- Allow https:// bases in `sources` (CDN). Off: remote bases are dropped.
+            allowRemote = false,
         },
     },
     auditLimit = 1000,
