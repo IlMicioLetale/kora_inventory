@@ -336,6 +336,9 @@ Config.kora_inventory = {
     -- milliseconds or more. A move normally takes a few; 0 turns the line off.
     -- Use it to tell a slow server from a slow network when drags feel late.
     slowRequestMs = 250,
+    -- Requests per player (move, buy, drop, use, open) across the inventory request channels.
+    -- Generous: drags and sorting stay far below it. max = 0 turns the limit off.
+    requestRateLimit = { max = 300, window = 10000 },
     dropDistance = 2.0,
 
     -- A dropped item leaves a real bag on the floor to walk up to, rather than

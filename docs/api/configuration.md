@@ -88,6 +88,7 @@ Core limits and session behaviour.
 | `sessionTtl` | integer | Default `120000` ms. How long an open inventory may sit before the server closes it. Vending-machine approvals follow the same rule. |
 | `sessionSliding` | boolean | Default `true`. Every request renews the lease, making it an idle timeout. `false` makes it a hard limit counted from opening. Live-editable. |
 | `slowRequestMs` | number | Default `250`. Log a "slow ... request" line when answering a move, buy, drop or use takes this many ms. `0` turns it off. Live-editable (0 to 10000). |
+| `requestRateLimit` | table | Default `{ max = 300, window = 10000 }`. Requests per player (move, buy, drop, use, open) allowed per window across every inventory request channel. Extra requests are refused. `max = 0` turns the limit off. |
 | `dropDistance` | number | Default `2.0` metres. Reach used for drop inventories. |
 | `auditLimit` | integer | Default `1000`. Entries kept in the in-memory audit ring (also the in-memory item-creation entries behind `/invaudit` when the database is off); older entries are discarded. Every entry also fires `kora_inventory:server:audit`. |
 | `audit.enabled` | boolean | Default `true`. Records every item creation (see [Item-creation audit log](./persistence.md#item-creation-audit-log)). Live-editable. |
