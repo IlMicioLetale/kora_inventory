@@ -3,8 +3,8 @@ game 'gta5'
 lua54 'yes'
 
 name 'kora_inventory'
-author 'qbcore2'
-version '0.2.2'
+author 'Jamie'
+version '1.0.0'
 description 'Server-authoritative inventory with bundled NUI'
 
 -- The NUI is only a renderer. `server.lua` remains the sole inventory authority
@@ -183,10 +183,7 @@ files {
     -- a server owner dropped in must not be something `pnpm build` can delete.
     --
     -- '**/*' is the recursive form FiveM honours; a bare '**' matches nothing.
-    'images/**/*',
-    -- Legacy consumers embed this path directly in their own NUI. The relative
-    -- directory link keeps custom artwork shared with the native image path.
-    'html/images/**/*'
+    'images/**/*'
 }
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md

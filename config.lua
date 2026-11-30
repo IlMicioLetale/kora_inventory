@@ -336,6 +336,9 @@ Config.kora_inventory = {
     -- milliseconds or more. A move normally takes a few; 0 turns the line off.
     -- Use it to tell a slow server from a slow network when drags feel late.
     slowRequestMs = 250,
+    -- Requests per player (move, buy, drop, use, open) across the inventory request channels.
+    -- Generous: drags and sorting stay far below it. max = 0 turns the limit off.
+    requestRateLimit = { max = 300, window = 10000 },
     dropDistance = 2.0,
 
     -- A dropped item leaves a real bag on the floor to walk up to, rather than
@@ -521,12 +524,22 @@ Config.kora_inventory = {
         -- Applied the next time the inventory opens.
         controls = { button = true, defaultVisible = false },
 
-        -- Local item artwork. Definition image filenames and per-item
-        -- `info.image` filenames resolve under localPath. A full https:// or
-        -- nui:// value in info.image is used directly.
+        -- Item artwork. Definition image filenames and per-item `info.image`
+        -- filenames are tried under each source, in order, until one loads.
+        -- A full https:// or nui:// value in info.image is used directly.
         images = {
-            localPath = 'nui://kora_inventory/images',
+            -- Ordered nui:// bases. If this list is empty or has no valid entry,
+            -- kora_inventory's own art is used. Listing only another inventory's
+            -- base replaces kora art entirely, so keep the first entry below
+            -- and append other bases after it, e.g.
+            --   'nui://ox_inventory/web/images'
+            --   'nui://qb-inventory/html/images'
+            --   'nui://qs-inventory/html/images'
+            -- Other inventories are never shipped with Kora. At most 3 sources are used.
+            sources = { 'nui://kora_inventory/images' },
             extensions = { 'webp', 'png', 'gif', 'jpg' },
+            -- Allow https:// bases in `sources` (CDN). Off: remote bases are dropped.
+            allowRemote = false,
         },
     },
     auditLimit = 1000,

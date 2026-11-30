@@ -88,6 +88,7 @@ Core limits and session behaviour.
 | `sessionTtl` | integer | Default `120000` ms. How long an open inventory may sit before the server closes it. Vending-machine approvals follow the same rule. |
 | `sessionSliding` | boolean | Default `true`. Every request renews the lease, making it an idle timeout. `false` makes it a hard limit counted from opening. Live-editable. |
 | `slowRequestMs` | number | Default `250`. Log a "slow ... request" line when answering a move, buy, drop or use takes this many ms. `0` turns it off. Live-editable (0 to 10000). |
+| `requestRateLimit` | table | Default `{ max = 300, window = 10000 }`. Requests per player (move, buy, drop, use, open) allowed per window across every inventory request channel. Extra requests are refused. `max = 0` turns the limit off. |
 | `dropDistance` | number | Default `2.0` metres. Reach used for drop inventories. |
 | `auditLimit` | integer | Default `1000`. Entries kept in the in-memory audit ring (also the in-memory item-creation entries behind `/invaudit` when the database is off); older entries are discarded. Every entry also fires `kora_inventory:server:audit`. |
 | `audit.enabled` | boolean | Default `true`. Records every item creation (see [Item-creation audit log](./persistence.md#item-creation-audit-log)). Live-editable. |
@@ -176,7 +177,9 @@ The only settings that cross into the browser. Nothing here is authority. Most a
 | `ui.directTransport` | boolean | Default `true`. Send move/buy/drop/use requests as one direct net event (`kora_inventory:server:call`) instead of kora_lib callbacks. Same handlers and checks either way. |
 | `ui.moveTimeoutMs` | integer | Default `6000`. Milliseconds before an unanswered move is rolled back and re-synced (500 to 60000). With `directTransport` off keep it near 1500. |
 | `ui.moveTimeout` | number | Not set by default. Legacy form of `moveTimeoutMs` in seconds (0.5 to 60); only read when `moveTimeoutMs` is absent. |
-| `ui.images.localPath` | string | Default `'nui://kora_inventory/images'`. Local artwork folder for definition filenames and `info.image` filenames. |
+| `ui.images.sources` | string[] | Default `{ 'nui://kora_inventory/images' }`. Ordered `nui://<resource>/<path>` bases tried per item until one loads (at most 3; invalid entries are dropped; kora_inventory's own folder is used if none is valid). Other inventories' art, for example `nui://ox_inventory/web/images`, `nui://qb-inventory/html/images` or `nui://qs-inventory/html/images`, can be appended when you run that inventory; it is never shipped with Kora. |
+| `ui.images.allowRemote` | boolean | Default `false`. Also accept `https://` entries in `sources`. Per-item `info.image` URLs always work. |
+| `ui.images.localPath` | string | Deprecated alias, removed in the next release. Used as the first source when set; move it into `sources`. |
 | `ui.images.extensions` | string[] | Default `{ 'webp', 'png', 'gif', 'jpg' }`. Tried in order when a filename has no extension. Animated WebP and GIF work in CEF. |
 
 ### Cash and item receipts

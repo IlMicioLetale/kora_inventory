@@ -27,9 +27,11 @@ H.ok(source:find("Kora.bridge.sendNotify({", 1, true),
 Config = {}
 dofile('config.lua')
 local images = Config.kora_inventory.ui.images
-H.equal(images.localPath, 'nui://kora_inventory/images', 'artwork uses kora_inventory NUI paths')
+H.equal(images.sources[1], 'nui://kora_inventory/images', 'artwork defaults to kora_inventory NUI paths only')
+H.equal(#images.sources, 1, 'other inventories are never configured by default')
+H.equal(images.localPath, nil, 'the deprecated localPath alias is not set by default')
 H.equal(images.extensions[1], 'webp', 'local WebP artwork is tried first')
-H.equal(images.allowRemote, nil, 'inventory artwork does not use remote URL fallbacks')
+H.equal(images.allowRemote, false, 'inventory artwork does not use remote URL fallbacks')
 
 H.equal(Config.kora_inventory.ui.scale, 1.0, 'UI scale defaults to 1.0 so the layout is unchanged')
 H.ok(source:find('scale = Kora.util.clamp(tonumber(ui.scale) or 1.0, 0.5, 2.0)', 1, true),
@@ -96,7 +98,10 @@ Kora.instructional = { show = function(buttons)
     }
 end }
 dofile('client/controls.lua')
+local uiExports = {}
+exports = function(name, fn) uiExports[name] = fn end
 dofile(arg[1] or 'client/ui.lua')
+exports = nil
 -- client/admin_ui.lua later registers its own onResourceStop in this stub.
 local uiResourceStop = handlers['onResourceStop']
 
@@ -581,4 +586,10 @@ H.equal(pinReply.error, 'item does not fit this quick slot', 'pinQuickSlot passe
 KoraInventory.quickSlotsClient = { pin = function() error('boom') end }
 nui['kora_inventory:pinQuickSlot']({}, function(result) pinReply = result end)
 H.equal(pinReply.ok, false, 'a failing pin handler still answers the browser')
+H.ok(source:find("base:match('^nui://[%w_%-]+/[%w_%-/%.]*$')", 1, true),
+    'artwork sources are limited to nui:// bases')
+H.ok(source:find('allowRemote and base:match', 1, true), 'https:// artwork bases need allowRemote')
+H.equal(uiExports.imageUrl('water_bottle'), 'nui://kora_inventory/images/water_bottle.webp', 'imageUrl returns the first source and extension')
+H.equal(uiExports.imageUrl('../x'), nil, 'imageUrl rejects names that are not plain identifiers')
+
 H.finish()

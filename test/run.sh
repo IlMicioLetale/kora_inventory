@@ -85,6 +85,7 @@ cd "$(dirname "$0")/.."
 "${LUA:-lua}" test/smoke/provider_contract.lua
 "${LUA:-lua}" test/smoke/split_stack.lua
 "${LUA:-lua}" test/smoke/transfer_replies.lua
+"${LUA:-lua}" test/smoke/transfer_double_fire.lua
 
 "${LUA:-lua}" test/smoke/player_exchange.lua
 "${LUA:-lua}" test/smoke/trunk_cargo.lua
