@@ -5,6 +5,8 @@ sidebar_position: 11
 
 # Troubleshooting
 
+**Item images show a letter instead of artwork.** Check `Config.kora_inventory.ui.images.sources`; each base must be a `nui://<resource>/<path>` URL for a started resource. A missing file for a core item is a bug: run `lua5.4 tools/check_item_images.lua images <kora_core>/shared/items.lua <kora_core>/shared/upstream/items.lua`.
+
 **The resource refuses to start with "provider conflict".** A real `qb-inventory`, `ox_inventory` or `qb-weapons` resource is started. Stop it; kora_inventory already provides those names.
 
 **Inventory does not open.** Check, in order: the player is downed or cuffed (`blockWhenDowned`, `blockWhenCuffed`), an item is in use or a progress bar is active (`blockWhileBusy`), another resource set `koraUiBlocked`, the pause menu or another NUI has focus, a `kora_lib` zone or placement creator is active (TAB is shared).

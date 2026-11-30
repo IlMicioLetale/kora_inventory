@@ -183,10 +183,7 @@ files {
     -- a server owner dropped in must not be something `pnpm build` can delete.
     --
     -- '**/*' is the recursive form FiveM honours; a bare '**' matches nothing.
-    'images/**/*',
-    -- Legacy consumers embed this path directly in their own NUI. The relative
-    -- directory link keeps custom artwork shared with the native image path.
-    'html/images/**/*'
+    'images/**/*'
 }
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md

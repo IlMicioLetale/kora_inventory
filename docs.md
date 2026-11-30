@@ -591,9 +591,9 @@ the server's handler.
 Artwork is resolved as an ordered list of candidates, walked on `onError`:
 
 1. a full `https://` or `nui://` URL in the instance's `info.image`, used as-is
-2. an `info.image` filename under `<localPath>`
-3. the definition's `image` filename under `<localPath>`
-4. `<localPath>/<item.name>.<ext>` for each configured extension, in order
+2. an `info.image` filename under each of `ui.images.sources`, in order
+3. the definition's `image` filename under each source
+4. `<source>/<item.name>.<ext>` for each source and configured extension, in order
 5. the first letter of the label
 
 The built-in UI does not fetch artwork from `imageUrl` or a CDN. Ordered rather
