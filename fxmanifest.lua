@@ -3,7 +3,7 @@ game 'gta5'
 lua54 'yes'
 
 name 'kora_inventory'
-author 'qbcore2'
+author 'Jamie'
 version '1.0.0'
 description 'Server-authoritative inventory with bundled NUI'
 
