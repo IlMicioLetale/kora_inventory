@@ -453,10 +453,10 @@ H.equal(closeIntents[1].token, 'E', 'for the active session')
 TriggerEvent = function() end
 
 -- Hooks must not register callbacks or exports when the convar is disabled.
--- The manifest always lists fft_hooks.lua; the file itself is the gate.
+-- The manifest always lists client/fft_hooks.lua; the file itself is the gate.
 local hookExports = {}
 exports = function(name, fn) hookExports[name] = fn end
-dofile('fft_hooks.lua')
+dofile('client/fft_hooks.lua')
 H.equal(nui['fft:result'], nil, 'disabled FFT result callback is absent')
 H.equal(nui['fft:observed'], nil, 'disabled FFT observation callback is absent')
 H.equal(next(hookExports), nil, 'disabled FFT exports are absent')
@@ -465,7 +465,7 @@ GetResourceState = function() return 'started' end
 GetInvokingResource = function() return 'untrusted_resource' end
 LocalPlayer = {state={fftSession='active-test'}}
 -- Exercise the real self-gating hook file with hooks enabled.
-dofile('fft_hooks.lua')
+dofile('client/fft_hooks.lua')
 local uiSource = io.open(arg[1] or 'client/ui.lua', 'r'):read('*a')
 H.ok(not uiSource:lower():find('fft', 1, true), 'client/ui.lua carries no FFT code')
 H.equal(hookExports.fftAction('dragBuy', 'soda', 1), false, 'wrong caller rejected')
@@ -477,9 +477,9 @@ answers('fft:result', {request='old', session='old', token='old', ok=true}, 'sta
 answers('fft:observed', nil, 'nil FFT observation')
 answers('fft:observed', {action='buy', item='soda'}, 'disabled FFT observation')
 -- New NUI entry points must have acknowledgment coverage here.
-local scan = io.popen("grep -rl RegisterNUICallback client client.lua server.lua shared.lua fft_hooks.lua 2>/dev/null")
+local scan = io.popen("grep -rl RegisterNUICallback client client.lua server.lua shared.lua 2>/dev/null")
 for file in scan:lines() do
-    H.ok(file == 'client/ui.lua' or file == 'client/admin_ui.lua' or file == 'fft_hooks.lua', 'unexpected NUI callback owner: ' .. file)
+    H.ok(file == 'client/ui.lua' or file == 'client/admin_ui.lua' or file == 'client/fft_hooks.lua', 'unexpected NUI callback owner: ' .. file)
 end
 scan:close()
 -- The read-only /invaudit overlay owns two callbacks of its own.

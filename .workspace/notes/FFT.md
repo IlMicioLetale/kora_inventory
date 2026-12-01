@@ -6,7 +6,7 @@ Install the companion `fft` resource. Before starting inventory, configure:
 setr fft_kora_hooks true
 ```
 
-`fxmanifest.lua` lists `fft_hooks.lua` as the last client script. The file
+`fxmanifest.lua` lists `client/fft_hooks.lua` as the last client script. The file
 returns immediately unless the convar is true, and no other Lua file references
 FFT. When enabled it owns the FFT exports, NUI reply callbacks and session
 synchronization. The browser half lives in `web/src/lib/fft.ts` and the
