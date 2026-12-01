@@ -190,7 +190,7 @@ free way to skip the surcharge by tapping the item repeatedly.
 
 A weapon is classified by its kora_core `weapontype` through `tiers`
 (`back` / `sling` / `hip`), and each tier lists ordered attachment positions
-in `attachments`. A weapon that finds no free position in its tier is simply
+in `attachments`. A weapon that finds no free position in its tier is
 not rendered rather than stacked on top of one that is. `weapons` holds
 per-item overrides: `tier = false` excludes an item entirely, `bone`/`pos`/
 `rot` re-place one item, and `model` renders a plain prop instead of the

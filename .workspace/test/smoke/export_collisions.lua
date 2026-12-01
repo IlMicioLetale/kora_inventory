@@ -232,7 +232,7 @@ for _, path in ipairs(clientScripts) do
     end
 
     -- Dynamic registrations: `exports(name, fn)` inside a loop. Unresolvable
-    -- statically, so a compat module is simply not allowed to do it.
+    -- statically, so a compat module is not allowed to do it.
     if isCompat and source:find('exports%(%s*[%a_][%w_]*%s*,') then
         clientProblems[#clientProblems + 1] =
             ("%s registers exports dynamically into kora_inventory's own table; publish under its provider identity instead"):format(path)

@@ -22,7 +22,7 @@ Any change to either side, and any change to either player's inventory (a move, 
 
 ## Offers are references
 
-An offer is `slot` plus `amount` in the offerer's own inventory, remembered together with that item's name and metadata. The item stays in the inventory until the commit and can still be moved or used (which simply un-readies the trade). Offered stacks carry a small badge with the offered amount in your inventory.
+An offer is `slot` plus `amount` in the offerer's own inventory, remembered together with that item's name and metadata. The item stays in the inventory until the commit and can still be moved or used (which un-readies the trade). Offered stacks carry a small badge with the offered amount in your inventory.
 
 ## The commit
 

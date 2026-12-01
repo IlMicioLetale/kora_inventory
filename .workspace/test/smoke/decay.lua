@@ -109,7 +109,7 @@ do
     H.equal(st.remaining, 2 * DAY, 'a clock set back does not make an item older than new')
     H.equal(st.fraction, 1, 'fraction never exceeds 1')
 
-    -- Unstamped items are neither fresh nor expired: they are simply not evaluated.
+    -- Unstamped items are neither fresh nor expired: they are not evaluated.
     H.equal(D.status({}, rule, T0), nil, 'an unstamped item has no status (stamped on first sight, not spoiled)')
     H.equal(D.status({}, rule, T0 + 100 * DAY), nil, 'an unstamped item is never expired')
     H.equal(D.status({ createdAt = 'x' }, rule, T0), nil, 'a malformed stamp counts as unstamped')
