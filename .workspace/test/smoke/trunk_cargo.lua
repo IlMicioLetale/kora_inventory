@@ -68,7 +68,7 @@ for slot, pose in pairs(poses) do
 end
 H.ok(count > 0 and count <= 24, 'some props are placed and never more than 24')
 local huge = { slot = 1, min = { x = -2, y = -2, z = 0 }, max = { x = 2, y = 2, z = 2 } }
-H.equal(next(inv.cargoLayout(volume, { huge })), nil, 'an oversized prop is simply not drawn')
+H.equal(next(inv.cargoLayout(volume, { huge })), nil, 'an oversized prop is not drawn')
 H.equal(next(inv.cargoLayout(nil, entries)), nil, 'a missing volume places nothing')
 local again = inv.cargoLayout(volume, entries)
 H.equal(again[1].pos.x, poses[1].pos.x, 'layout is deterministic')

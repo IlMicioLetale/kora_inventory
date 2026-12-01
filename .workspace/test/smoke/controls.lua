@@ -155,7 +155,7 @@ H.equal(controls.isVisible(), false, 'not visible after hide')
 controls.hide()
 H.equal(hidden, 1, 'a second hide does nothing')
 
--- A kora_lib failure never raises, and a missing kora_lib simply shows nothing.
+-- A kora_lib failure never raises, and a missing kora_lib shows nothing.
 Kora = { instructional = { show = function() error('boom') end }, logging = { warn = function() end } }
 H.equal(controls.show({}), false, 'a failing kora_lib reports false instead of raising')
 H.equal(controls.isVisible(), false, 'and nothing is left visible')

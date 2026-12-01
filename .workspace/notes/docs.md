@@ -190,7 +190,7 @@ free way to skip the surcharge by tapping the item repeatedly.
 
 A weapon is classified by its kora_core `weapontype` through `tiers`
 (`back` / `sling` / `hip`), and each tier lists ordered attachment positions
-in `attachments`. A weapon that finds no free position in its tier is simply
+in `attachments`. A weapon that finds no free position in its tier is
 not rendered rather than stacked on top of one that is. `weapons` holds
 per-item overrides: `tier = false` excludes an item entirely, `bone`/`pos`/
 `rot` re-place one item, and `model` renders a plain prop instead of the
@@ -886,7 +886,7 @@ Run `python3 .workspace/test/exchange_database.py` for the optional database che
   pattern-array `inventoryFilter`, `print`, post-events and owner-scoped
   `removeHooks`. `createItem` ignores `false` (only a returned table replaces
   the metadata). Crafted outputs do not fire `createItem`. See
-  `docs/index.md` ("Hooks and inspection access") for the payload table.
+  `.workspace/docs/index.md` ("Hooks and inspection access") for the payload table.
 - Kora-only export (not an ox API): `exports.kora_inventory:ImportOxItems(defs,
   { overwrite = false })` registers ox `data/items.lua` entries (name-keyed map
   or array) into kora_core's item registry. Existing items are skipped unless

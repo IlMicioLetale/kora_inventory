@@ -1092,7 +1092,7 @@ Config.kora_inventory = {
             Pistol = 'hip',
         },
         -- Attachment positions per tier, taken in order. A weapon that finds
-        -- no free position in its tier is simply not rendered, rather than
+        -- no free position in its tier is not rendered, rather than
         -- stacked on top of one that already is.
         --
         -- Offsets are plain {x,y,z} tables rather than vec3: config.lua is a

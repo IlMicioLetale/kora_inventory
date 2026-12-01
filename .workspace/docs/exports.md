@@ -5,7 +5,7 @@ sidebar_position: 6
 
 # Exports
 
-Call as `exports.kora_inventory:<name>(...)`. Server exports are in `server.lua` and the `server/*.lua` modules; client exports are in `client.lua`, `client/give_target.lua`, `client/compat/qb_weapons.lua` and `fft_hooks.lua`.
+Call as `exports.kora_inventory:<name>(...)`. Server exports are in `server.lua` and the `server/*.lua` modules; client exports are in `client.lua`, `client/give_target.lua`, `client/compat/qb_weapons.lua` and `client/fft_hooks.lua`.
 
 The same function is reachable as `camelCase` and `PascalCase` for the names declared in the alias table of `server.lua` (for example `registerStash` and `RegisterStash`). The crafting, weapon, exchange and carry exports below are registered under the single spelling shown. The `qb-inventory` and `ox_inventory` identities are a separate namespace, see [Compatibility](./compatibility.md).
 

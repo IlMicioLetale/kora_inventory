@@ -54,7 +54,7 @@ server_scripts {
     'server/audit_log.lua',
     'server.lua',
     -- Admin tools: the omnipack catalogue/open path and the /invaudit and
-    -- /omnipack commands (ACE-gated; see docs/security.md).
+    -- /omnipack commands (ACE-gated; see .workspace/docs/security.md).
     'server/omnipack.lua',
     'server/admin_tools.lua',
     'server/recovery.lua',
@@ -169,7 +169,7 @@ client_scripts {
     -- kora_inventory weapon lifecycle above.
     'client/compat/qb_weapons.lua',
     -- Optional FFT hooks: returns immediately unless fft_kora_hooks is true.
-    'fft_hooks.lua'
+    'client/fft_hooks.lua'
 }
 
 ui_page 'web/build/index.html'
@@ -187,6 +187,6 @@ files {
 }
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-qa_feature 'tests/*.feature'
+qa_feature '.workspace/qa/*.feature'
 
-server_script 'kora_versioncheck.lua'
+server_script 'server/kora_versioncheck.lua'

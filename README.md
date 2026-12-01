@@ -20,7 +20,7 @@ The server-authoritative inventory of the Kora framework, with a bundled NUI. Pl
 - Idempotent item/cash exchanges for trusted resources and a two-sided player trade window.
 - Hooks (`registerHook`) for other resources to validate or veto actions.
 
-Full documentation: [docs/](docs/index.md).
+Full documentation: [.workspace/docs/](.workspace/docs/index.md).
 
 ## Requirements
 
@@ -37,11 +37,11 @@ Settings live in `config.lua` and `config/`. Debug output is off by default.
 
 ## Commands
 
-`/inventory`, `/openInv`, `/closeInv`, `/trunk`, `/hood`, `/trade`, `/invaudit`, `kora_inventory-migrate`. See [docs/commands.md](docs/commands.md).
+`/inventory`, `/openInv`, `/closeInv`, `/trunk`, `/hood`, `/trade`, `/invaudit`, `kora_inventory-migrate`. See [.workspace/docs/commands.md](.workspace/docs/commands.md).
 
 ## Compatibility
 
-`kora_inventory` `provide`s `qb-inventory`, `ox_inventory` and `qb-weapons`, with qb-style and ox-style exports, hooks and events, so scripts written for those resources keep working. A real `qb-inventory`, `ox_inventory` or `qb-weapons` must not run alongside it (the resource refuses to start). See [docs/compatibility.md](docs/compatibility.md).
+`kora_inventory` `provide`s `qb-inventory`, `ox_inventory` and `qb-weapons`, with qb-style and ox-style exports, hooks and events, so scripts written for those resources keep working. A real `qb-inventory`, `ox_inventory` or `qb-weapons` must not run alongside it (the resource refuses to start). See [.workspace/docs/compatibility.md](.workspace/docs/compatibility.md).
 
 ## Licence
 
