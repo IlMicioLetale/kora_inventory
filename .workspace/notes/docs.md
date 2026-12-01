@@ -886,7 +886,7 @@ Run `python3 .workspace/test/exchange_database.py` for the optional database che
   pattern-array `inventoryFilter`, `print`, post-events and owner-scoped
   `removeHooks`. `createItem` ignores `false` (only a returned table replaces
   the metadata). Crafted outputs do not fire `createItem`. See
-  `docs/index.md` ("Hooks and inspection access") for the payload table.
+  `.workspace/docs/index.md` ("Hooks and inspection access") for the payload table.
 - Kora-only export (not an ox API): `exports.kora_inventory:ImportOxItems(defs,
   { overwrite = false })` registers ox `data/items.lua` entries (name-keyed map
   or array) into kora_core's item registry. Existing items are skipped unless

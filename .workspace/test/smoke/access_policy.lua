@@ -14,7 +14,7 @@ end
 local server = read('server.lua')
 local compactServer = server:gsub('%s+', ' ')
 local config = read('config.lua')
-local docs = read('docs.md')
+local docs = read('.workspace/notes/docs.md')
 
 -- Inspection is opt-in and proximity cannot be used as an implicit grant.
 H.ok(config:find('playerInspection = { access = nil }', 1, true), 'inspection starts default-deny')
