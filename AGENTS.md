@@ -103,6 +103,6 @@ When you add, change, or remove a feature, config option, command, export, event
 
 Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`/`slug`), relative links only between docs pages, assets inside `.workspace/docs/`, fenced code blocks with a language, and no raw `<`, `>`, `{`, `}` outside code (pages are parsed as MDX). The release version comes from `fxmanifest.lua`'s `version` field.
 
-Docs live in `.workspace/docs/`, kora_qa scenarios in `.workspace/qa/` (`qa_feature '.workspace/qa/*.feature'`), internal notes in `.workspace/notes/`. `.workspace/notes/docs.md` is an older long-form page. `.workspace/test/smoke/access_policy.lua` reads it; it is not the source of truth, so do not delete it without updating that test.
+Docs live in `.workspace/docs/`, internal notes in `.workspace/notes/`. `.workspace/notes/docs.md` is an older long-form page. `.workspace/test/smoke/access_policy.lua` reads it; it is not the source of truth, so do not delete it without updating that test.
 
 Release notes live in `.workspace/CHANGELOG.md` and `.workspace/patchnotes.md`; the version check is `server/kora_versioncheck.lua`; the optional FFT hooks are `client/fft_hooks.lua`.
